@@ -25,6 +25,9 @@ On macOS or Linux, use `cp .env.example .env`. The script reads credentials
 from `.env`. Or set `TS_OAUTH_CLIENT_ID` and `TS_OAUTH_CLIENT_SECRET` directly
 in your environment.
 
+For authentication, permission, and API errors, see the
+[troubleshooting guide](docs/troubleshooting.md).
+
 Run the script:
 
 ```powershell
