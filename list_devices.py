@@ -1,8 +1,11 @@
 import os
 
 import requests
+from dotenv import load_dotenv
 
 BASE = "https://api.tailscale.com/api/v2"
+
+load_dotenv()
 
 
 def get_access_token() -> str:
