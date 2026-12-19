@@ -27,6 +27,8 @@ in your environment.
 
 For authentication, permission, and API errors, see the
 [troubleshooting guide](docs/troubleshooting.md).
+The [API and configuration reference](docs/reference.md) lists endpoints,
+permissions, fields, and command-line options.
 
 Run the script:
 
