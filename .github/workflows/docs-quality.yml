@@ -26,6 +26,7 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: --verbose --no-progress './**/*.md'
+          output: ${{ runner.temp }}/lychee/out.md
 
       - name: Lint prose with Vale
         uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3
