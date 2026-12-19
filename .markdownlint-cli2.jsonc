@@ -1,0 +1,11 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false
+  },
+  "ignores": [
+    ".venv/**",
+    ".github/styles/**",
+    "node_modules/**"
+  ]
+}
