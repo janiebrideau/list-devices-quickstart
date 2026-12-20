@@ -1,8 +1,8 @@
 # Tailscale devices guide
 
 This project provides Python and Go command-line tools for auditing stale
-devices and expiring or expired keys in a Tailscale tailnet. Tailnet
-administrators can use them to review device activity and key expiry.
+devices and expiring or expired keys in a Tailscale tailnet. Administrators
+can use these tools to review device activity and key expiry.
 
 Example report line (fake data):
 
