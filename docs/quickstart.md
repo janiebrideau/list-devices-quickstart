@@ -92,6 +92,3 @@ The Tests workflow runs both suites on pushes and pull requests. The Docs
 quality workflow checks Markdown formatting with markdownlint-cli2, links with
 Lychee, and prose with Vale and the write-good rules. Use the repository's
 Actions tab to run either workflow manually.
-
-TODO: Confirm repository settings use GitHub Actions as the GitHub Pages
-publishing source.

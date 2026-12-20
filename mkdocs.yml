@@ -1,5 +1,6 @@
 site_name: Tailscale devices guide
 site_description: Audit stale devices and expiring keys in a Tailscale tailnet.
+repo_url: https://github.com/janiebrideau/list-devices-quickstart
 
 theme:
   name: material
