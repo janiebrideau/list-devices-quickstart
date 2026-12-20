@@ -3,7 +3,7 @@
 The Python and Go command-line tools audit devices in the Tailscale tailnet
 associated with an OAuth client. Each authenticates, retrieves the device
 list, evaluates activity and key-expiry timestamps, then prints a text report.
-See the [setup guide](../README.md) for credentials and usage.
+See the [setup guide](quickstart.md) for credentials and usage.
 
 ## Architecture
 

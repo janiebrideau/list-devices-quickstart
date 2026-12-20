@@ -2,7 +2,7 @@
 
 This page describes the endpoints, credentials, command-line options, response
 fields, and errors used by the Python and Go device audits. See the
-[setup guide](../README.md) to configure credentials or the
+[setup guide](quickstart.md) to configure credentials or the
 [troubleshooting guide](troubleshooting.md) for recovery steps.
 
 ## API endpoints

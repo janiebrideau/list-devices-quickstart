@@ -1,4 +1,4 @@
-# Implementation comparison
+# Audit stale devices
 
 This repository implements the same Tailscale device audit in Python and Go.
 Both versions use the same credentials, API endpoints, default thresholds,

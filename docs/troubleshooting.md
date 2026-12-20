@@ -24,7 +24,7 @@ TS_OAUTH_CLIENT_SECRET=your-client-secret
 
 You can set both variables in your shell instead. Do not add quotes around
 placeholder text, and do not commit real credentials. Git ignores `.env`; see
-the [setup guide](../README.md) for credential setup.
+the [setup guide](quickstart.md) for credential setup.
 
 ## Invalid OAuth credentials
 
