@@ -1,8 +1,9 @@
 # Troubleshooting
 
 This guide covers common authentication, API, and network failures in the
-[Python](../python/list_devices.py) and [Go](../go/main.go) CLIs. Python shows
-a traceback when a request or data check fails; Go prints an error to standard
+[Python](https://github.com/janiebrideau/list-devices-quickstart/blob/main/python/list_devices.py)
+and [Go](https://github.com/janiebrideau/list-devices-quickstart/blob/main/go/main.go)
+CLIs. Python shows a traceback when a request or data check fails; Go prints an error to standard
 error. Neither implementation retries failed requests or prints an audit
 report after an earlier failure.
 

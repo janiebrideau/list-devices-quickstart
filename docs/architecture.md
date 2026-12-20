@@ -28,9 +28,9 @@ flowchart LR
     audit --> report[Print counts and per-device flags]
 ```
 
-The Python implementation is [`python/list_devices.py`](../python/list_devices.py);
+The Python implementation is [`python/list_devices.py`](https://github.com/janiebrideau/list-devices-quickstart/blob/main/python/list_devices.py);
 it uses `requests` for HTTPS calls and `python-dotenv` to load `.env`. The Go
-implementation is [`go/main.go`](../go/main.go); it uses Go's `net/http`,
+implementation is [`go/main.go`](https://github.com/janiebrideau/list-devices-quickstart/blob/main/go/main.go); it uses Go's `net/http`,
 `encoding/json`, and `godotenv`.
 
 ## OAuth authentication

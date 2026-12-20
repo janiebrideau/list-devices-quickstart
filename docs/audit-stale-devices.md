@@ -20,7 +20,7 @@ Tailscale client.
 
 | Concern | Python | Go |
 | --- | --- | --- |
-| Source | [`python/list_devices.py`](../python/list_devices.py) | [`go/main.go`](../go/main.go) |
+| Source | [`python/list_devices.py`](https://github.com/janiebrideau/list-devices-quickstart/blob/main/python/list_devices.py) | [`go/main.go`](https://github.com/janiebrideau/list-devices-quickstart/blob/main/go/main.go) |
 | Runtime | Python 3.12 or newer supported by the environment | Go 1.27 or newer |
 | HTTP and JSON | `requests` and Python dictionaries | Standard `net/http` and typed structs with `encoding/json` |
 | `.env` loading | Python calls `load_dotenv()` when it imports `python/list_devices.py` | `godotenv` searches the current directory and its parent |
