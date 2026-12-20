@@ -1,7 +1,7 @@
 # API and configuration reference
 
 This page describes the endpoints, credentials, command-line options, response
-fields, and errors used by the device audit. See the
+fields, and errors used by the Python and Go device audits. See the
 [setup guide](../README.md) to configure credentials or the
 [troubleshooting guide](troubleshooting.md) for recovery steps.
 
@@ -42,8 +42,10 @@ at the start of each run; it does not cache or refresh a token.
 
 ## Environment variables
 
-The application loads `.env` when Python imports `list_devices.py`. Existing
-process environment values take precedence over values in the file.
+Both implementations load `.env` without overriding existing process
+environment values. Python calls `load_dotenv()` as
+`python/list_devices.py` loads; Go searches the current directory and its
+parent directory.
 
 | Variable | Required | Description |
 | --- | --- | --- |
@@ -51,15 +53,16 @@ process environment values take precedence over values in the file.
 | `TS_OAUTH_CLIENT_SECRET` | Yes | Case-sensitive OAuth client secret. |
 
 Place `.env` in the project root. If either variable is missing or empty, the
-script raises `ValueError`. Git ignores `.env`; keep the values private. The
-project declares `requests` and `python-dotenv` in `requirements.txt`.
+CLI stops with an error. Git ignores `.env`; keep the values private. Install
+Python dependencies from `python/requirements.txt`; the Go module uses
+`godotenv` in `go/go.mod`.
 
 ## CLI arguments
 
-Run the script with the default thresholds:
+Run the Python script with the default thresholds from the repository root:
 
 ```powershell
-python .\list_devices.py
+python .\python\list_devices.py
 ```
 
 | Argument | Type | Default | Behavior |
@@ -70,11 +73,19 @@ python .\list_devices.py
 For example:
 
 ```powershell
-python .\list_devices.py --stale-days 60 --expiry-days 14
+python .\python\list_devices.py --stale-days 60 --expiry-days 14
 ```
 
-Both arguments must be positive whole numbers. `argparse` rejects zero,
-negative, or non-integer values before the API requests run.
+The Go CLI accepts the same flags and defaults. Run it from its module
+directory:
+
+```powershell
+Set-Location go
+go run . --stale-days 60 --expiry-days 14
+```
+
+Both arguments must be positive whole numbers. Python's `argparse` and the Go
+CLI reject invalid values before making API requests.
 
 ## Device response fields
 
@@ -98,19 +109,20 @@ fields such as `machineKey` and `nodeKey`; the audit does not use or print them.
 
 ## Error behavior
 
-The CLI lets request and validation errors stop the run; it does not retry or
+Both CLIs let request and validation errors stop the run; they do not retry or
 print a report after an earlier failure.
 
-- Missing credentials raise `ValueError`.
-- Non-success HTTP statuses raise `requests.exceptions.HTTPError`.
-- Network timeouts raise a Requests timeout exception. Both API requests use a
-  10-second timeout.
-- A response without a `devices` list, or with non-object list items, raises
-  `ValueError`. Invalid JSON or a token response without `access_token` also
+- Missing credentials stop the run with a clear error.
+- Python raises `requests.exceptions.HTTPError` for non-success HTTP statuses;
+  Go reports the endpoint and HTTP status.
+- Network timeouts stop the request. Both API requests use a 10-second timeout.
+- A response without a `devices` array, or with non-object list items, stops
+  processing. Invalid JSON or a token response without `access_token` also
   stops processing.
-- Invalid timestamps, timestamps without a timezone, and non-string display
-  fields raise `ValueError`.
-- Invalid CLI thresholds make `argparse` print an error and exit.
+- Invalid timestamps and timestamps without a timezone stop processing.
+  Python reports non-string display fields as `ValueError`; Go reports a JSON
+  decoding error.
+- The CLIs reject invalid thresholds before they make API requests.
 
 For HTTP 401, HTTP 403, timeout, and response-shape symptoms, follow the
 [troubleshooting guide](troubleshooting.md).

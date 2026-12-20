@@ -1,17 +1,19 @@
 # Troubleshooting
 
-This guide covers common authentication, API, and network failures from
-[`list_devices.py`](../list_devices.py). The script lets Python show a traceback
-when a request or data check fails. It does not retry failed requests or print
-an audit report after an earlier failure.
+This guide covers common authentication, API, and network failures in the
+[Python](../python/list_devices.py) and [Go](../go/main.go) CLIs. Python shows
+a traceback when a request or data check fails; Go prints an error to standard
+error. Neither implementation retries failed requests or prints an audit
+report after an earlier failure.
 
 ## Missing environment variables
 
-**Symptoms:** The script exits with `ValueError` and says to set
-`TS_OAUTH_CLIENT_ID` and `TS_OAUTH_CLIENT_SECRET`.
+**Symptoms:** Python exits with `ValueError`, or Go prints an error, saying to
+set `TS_OAUTH_CLIENT_ID` and `TS_OAUTH_CLIENT_SECRET`.
 
-**Cause:** One or both values are missing or empty. The script loads `.env` when
-Python imports the module, then reads these exact variable names.
+**Cause:** One or both values are missing or empty. Python calls
+`load_dotenv()` as it loads the module; Go searches the current directory and
+its parent. Both then read these exact variable names.
 
 **Resolution:** Add both values to `.env` in the project root:
 
@@ -26,9 +28,9 @@ the [setup guide](../README.md) for credential setup.
 
 ## Invalid OAuth credentials
 
-**Symptoms:** The request to the OAuth token endpoint fails with an
-`HTTPError`, often with status 401, or the response does not contain an
-`access_token`.
+**Symptoms:** The OAuth token request fails with HTTP 401, or the response
+does not contain an `access_token`. Python raises an `HTTPError`; Go prints the
+HTTP status or a response decoding error.
 
 **Cause:** The client ID or secret may contain a typo, belong to another
 credential, or refer to a revoked client. Tailscale client secrets are
@@ -41,8 +43,9 @@ Never share the secret or access token when asking for help.
 
 ## HTTP 401: unauthorized
 
-**Symptoms:** The device-list request fails with `requests.exceptions.HTTPError`
-and status 401.
+**Symptoms:** The device-list request fails with HTTP 401. Python raises
+`requests.exceptions.HTTPError`; Go reports `device list request returned
+HTTP 401`.
 
 **Cause:** Tailscale did not accept the bearer token. The token may be invalid,
 expired, or absent from the request.
@@ -55,8 +58,9 @@ of each run. If the failure occurs at the token endpoint instead, follow
 
 ## HTTP 403: forbidden or insufficient permissions
 
-**Symptoms:** The device-list request fails with `requests.exceptions.HTTPError`
-and status 403.
+**Symptoms:** The device-list request fails with HTTP 403. Python raises
+`requests.exceptions.HTTPError`; Go reports `device list request returned
+HTTP 403`.
 
 **Cause:** The token is valid, but the OAuth client lacks permission to read
 devices in the target tailnet.
@@ -70,10 +74,10 @@ credential belongs to the intended tailnet. See Tailscale's
 
 ## Network timeout
 
-**Symptoms:** Python reports a `requests.exceptions.Timeout` or
-`requests.exceptions.ReadTimeout` while calling the OAuth or device endpoint.
+**Symptoms:** The OAuth or device request exceeds its timeout. Python reports a
+Requests timeout exception; Go reports an HTTP client timeout.
 
-**Cause:** The script could not complete the HTTPS request within the Requests
+**Cause:** The CLI could not complete the HTTPS request within its 10-second
 timeout. A proxy, firewall, DNS issue, or temporary connectivity problem may
 block access to `api.tailscale.com`.
 
@@ -84,9 +88,9 @@ and does not retry automatically.
 
 ## Unexpected API response
 
-**Symptoms:** The script raises `ValueError` saying the response must contain a
-`devices` list, or that each device must be an object. A non-JSON response can
-also cause a JSON decoding error.
+**Symptoms:** The CLI reports that the response must contain a `devices`
+array, or that each device must be an object. A non-JSON response can also
+cause a JSON decoding error.
 
 **Cause:** The API returned a response with an unexpected structure, a proxy
 returned an HTML error page, or the response format changed.
@@ -99,5 +103,6 @@ metadata.
 
 If a device has a missing or empty `lastSeen` or `expires` value, the audit
 shows the corresponding date as unknown or unavailable instead of treating it
-as stale or expiring. Invalid timestamps, timestamps without a timezone, and
-non-string values in fields such as `hostname` or `os` raise `ValueError`.
+as stale or expiring. Invalid timestamps or timestamps without a timezone stop
+the run. Python reports non-string values in fields such as `hostname` or `os`
+as `ValueError`; Go reports a JSON decoding error.
