@@ -1,0 +1,4 @@
+.md-typeset .mermaid {
+  display: flex;
+  justify-content: center;
+}

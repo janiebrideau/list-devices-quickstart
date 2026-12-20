@@ -46,10 +46,10 @@ Thresholds: not seen in 90+ days; key expiry within 30 days.
 - desktop-demo (macOS); last seen: 2026-12-19T10:00:00Z; key: disabled; flags: none
 ```
 
-In this example, `laptop-demo` is stale because it was not seen within the
-90-day window. Its key expiry is disabled, so the audit does not flag it as
-expiring. The sample is illustrative; real counts and timestamps depend on
-the current device list.
+In this example, the audit flags `laptop-demo` because its last-seen time
+falls outside the 90-day window. The audit excludes it from the expiring-key
+count because `keyExpiryDisabled` is `true`. The sample is illustrative; real
+counts and timestamps depend on the current device list.
 
 ## Audit behavior
 
