@@ -1,3 +1,7 @@
+---
+description: Diagnose OAuth, API response, and network errors in the Tailscale device audit CLIs.
+---
+
 # Troubleshooting
 
 This guide covers common authentication, API, and network failures in the

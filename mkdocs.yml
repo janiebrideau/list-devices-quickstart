@@ -25,6 +25,7 @@ extra_css:
   - stylesheets/extra.css
 
 markdown_extensions:
+  - meta
   - toc
   - tables
   - pymdownx.tabbed:
@@ -40,4 +41,5 @@ nav:
   - Quickstart: quickstart.md
   - Audit stale devices: audit-stale-devices.md
   - Architecture: architecture.md
+  - Reference: reference.md
   - Troubleshooting: troubleshooting.md

@@ -1,3 +1,7 @@
+---
+description: How the Python and Go CLIs authenticate, retrieve devices, and produce an audit report.
+---
+
 # Architecture and API flow
 
 The Python and Go command-line tools audit devices in the Tailscale tailnet

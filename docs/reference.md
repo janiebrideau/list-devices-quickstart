@@ -1,3 +1,7 @@
+---
+description: API endpoints, OAuth permissions, configuration, fields, and errors for the device audit.
+---
+
 # API and configuration reference
 
 This page describes the endpoints, credentials, command-line options, response
@@ -59,33 +63,15 @@ Python dependencies from `python/requirements.txt`; the Go module uses
 
 ## CLI arguments
 
-Run the Python script with the default thresholds from the repository root:
-
-```powershell
-python .\python\list_devices.py
-```
-
 | Argument | Type | Default | Behavior |
 | --- | --- | --- | --- |
 | `--stale-days` | Positive integer | `90` | Flag devices with `lastSeen` at or before `now - N days`. |
 | `--expiry-days` | Positive integer | `30` | Flag keys expiring within `N` days; report past dates as expired. |
 
-For example:
-
-```powershell
-python .\python\list_devices.py --stale-days 60 --expiry-days 14
-```
-
-The Go CLI accepts the same flags and defaults. Run it from its module
-directory:
-
-```powershell
-Set-Location go
-go run . --stale-days 60 --expiry-days 14
-```
-
-Both arguments must be positive whole numbers. Python's `argparse` and the Go
-CLI reject invalid values before making API requests.
+Both CLIs accept these flags and defaults. Both arguments must be positive
+whole numbers. Python's `argparse` and the Go CLI reject invalid values before
+making API requests. See the [Quickstart](quickstart.md#run-your-first-audit)
+for run commands.
 
 ## Device response fields
 
