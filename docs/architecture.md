@@ -8,24 +8,15 @@ See the [setup guide](quickstart.md) for credentials and usage.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    operator[Operator] --> python[Python CLI]
-    operator --> go[Go CLI]
-    python --> pyconfig[Load .env and parse thresholds]
-    go --> goconfig[Load .env and parse thresholds]
-    subgraph tailscale[Tailscale API]
-        oauth[POST /api/v2/oauth/token]
-        devices[GET /api/v2/tailnet/-/devices]
-    end
-    pyconfig -->|client credentials| oauth
-    goconfig -->|client credentials| oauth
-    oauth -->|access token| python
-    oauth -->|access token| go
-    python -->|Bearer token| devices
-    go -->|Bearer token| devices
-    devices -->|JSON device list| validate[Validate response]
-    validate --> audit[Audit timestamps and expiry]
-    audit --> report[Print counts and per-device flags]
+flowchart TD
+    operator[Operator] --> cli[Python or Go CLI]
+    cli --> config[Load .env and parse thresholds]
+    config -->|client credentials| oauth["Tailscale OAuth API<br/>POST /api/v2/oauth/token"]
+    oauth -->|access token| request[CLI sends device request]
+    request -->|Bearer token| devices["Tailscale device API<br/>GET /api/v2/tailnet/-/devices"]
+    devices -->|JSON device list| validate[CLI validates response]
+    validate --> audit[CLI audits timestamps and expiry]
+    audit --> report[CLI prints counts and per-device flags]
 ```
 
 The Python implementation is [`python/list_devices.py`](https://github.com/janiebrideau/list-devices-quickstart/blob/main/python/list_devices.py);
