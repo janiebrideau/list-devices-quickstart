@@ -69,19 +69,15 @@ command-line options.
 
 Install dependencies and run the script from the repository root:
 
-```sh
-python -m pip install -r python/requirements.txt
-python python/list_devices.py
-```
+    python -m pip install -r python/requirements.txt
+    python python/list_devices.py
 
 ### Go
 
 Run the Go CLI from its module directory:
 
-```sh
-cd go
-go run .
-```
+    cd go
+    go run .
 
 Both tools default to flagging devices not seen in 90 or more days and keys
 expiring within 30 days. Use `--stale-days` and `--expiry-days` to change those
@@ -96,16 +92,12 @@ For API fields and response handling, see the [Reference](reference.md).
 
 Run the Python unit tests from the repository root:
 
-```sh
-python -m unittest discover -s python/tests -t python -v
-```
+    python -m unittest discover -s python/tests -t python -v
 
 Run the Go tests from the Go module directory:
 
-```sh
-cd go
-go test ./...
-```
+    cd go
+    go test ./...
 
 The Tests workflow runs both suites on pushes and pull requests. The Docs
 quality workflow checks Markdown formatting with markdownlint-cli2, links with
